@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECB · Operativa de Ventas · TopSpin</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #fdfbf7;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f4f2ec;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5c5c5c;
+    --accent: #e65926;
+    --accent-hover: #cc4f22;
+    --accent-soft: rgba(230, 89, 38, 0.08);
+    --accent-border: rgba(230, 89, 38, 0.15);
+    --border: #e5e5e5;
+    --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    --card-shadow-hover: 0 16px 40px rgba(0,0,0,0.08);
+    --font-h: 'Playfair Display', serif;
+    --font-b: 'Inter', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-b);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+  /* Top nav */
+  .topbar {
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.85rem 5%; max-width: 1200px; margin: 0 auto;
+    gap: 1rem;
+  }
+  .logo-wrap { height: 30px; display: flex; align-items: center; flex-shrink: 0; }
+  .logo-wrap svg { height: 30px; width: auto; }
+  .nav-links { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+  .nav-pill {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-family: var(--font-b);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .nav-pill:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-pill.active { background: var(--accent); color: white; }
+
+  /* Hero */
+  .hero {
+    padding: 5rem 0 4rem;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: var(--font-h);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-lead {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 760px;
+    line-height: 1.6;
+  }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem;
+    padding-top: 1.5rem; border-top: 1px solid var(--border);
+    font-size: 0.85rem; color: var(--text-secondary);
+  }
+  .meta-row strong { color: var(--text-primary); font-weight: 600; }
+
+  /* Section divider */
+  .section-divider {
+    background: var(--text-primary);
+    color: white;
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--text-primary);
+  }
+  .section-divider .eyebrow { color: var(--accent); margin-bottom: 0.5rem; }
+  .section-divider h2 { color: white; margin: 0; }
+  .section-divider p { color: #b3b3b3; margin-top: 0.75rem; max-width: 720px; font-size: 1rem; }
+
+  /* Sections */
+  section {
+    padding: 5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section.bg-alt { background: var(--bg-tertiary); }
+  section.bg-secondary { background: var(--bg-secondary); }
+  h2 {
+    font-family: var(--font-h);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 1rem;
+  }
+  h3 {
+    font-family: var(--font-h);
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin: 2.5rem 0 1rem;
+    letter-spacing: -0.01em;
+  }
+  h4 {
+    font-family: var(--font-h);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+  .lead {
+    color: var(--text-secondary); max-width: 760px; font-size: 1.05rem;
+    margin-bottom: 2rem;
+  }
+  p { margin-bottom: 1rem; }
+  strong { font-weight: 600; }
+  code { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.85em; color: var(--accent-hover); background: var(--accent-soft); padding: 1px 6px; border-radius: 3px; }
+
+  /* Badge */
+  .badge {
+    display: inline-block;
+    font-family: var(--font-b);
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 20px;
+    padding: 4px 12px;
+  }
+  .badge-dark { color: var(--text-primary); background: var(--bg-tertiary); border-color: var(--border); }
+  .badge-req { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border); }
+  .badge-later { color: var(--text-secondary); background: var(--bg-tertiary); border-color: var(--border); }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+
+  /* Cards */
+  .grid { display: grid; gap: 1.5rem; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 900px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: var(--card-shadow);
+    transition: all 0.2s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
+  .card .num {
+    font-family: var(--font-h);
+    font-size: 2rem;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .card-tight { padding: 1.5rem; }
+
+  /* ============ PROCESS DIAGRAM (cajitas) ============ */
+  .process {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin: 2rem 0;
+    box-shadow: var(--card-shadow);
+  }
+  .process-row {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .process-row:last-child { margin-bottom: 0; }
+  .process-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .process-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .process-row.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .process-row.cols-1 { grid-template-columns: 1fr; }
+  @media (max-width: 900px) {
+    .process-row.cols-4, .process-row.cols-3, .process-row.cols-2 { grid-template-columns: 1fr; }
+  }
+  .pbox {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    position: relative;
+  }
+  .pbox .pbox-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .pbox h5 {
+    font-family: var(--font-h);
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+  }
+  .pbox p { font-size: 0.8rem; color: var(--text-secondary); margin: 0; line-height: 1.4; }
+  .pbox.gate {
+    background: white;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    padding: 0.75rem 1.5rem;
+  }
+  .pbox.gate .pbox-label { color: var(--accent); margin-bottom: 0.2rem; }
+  .pbox.gate h5 { font-size: 0.95rem; margin: 0; }
+  .pbox.accent {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+  .pbox.accent .pbox-label { color: rgba(255,255,255,0.85); }
+  .pbox.accent p { color: rgba(255,255,255,0.9); }
+  .pbox.dark {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: white;
+  }
+  .pbox.dark .pbox-label { color: var(--accent); }
+  .pbox.dark p { color: #b3b3b3; }
+  .pbox-owner {
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+  }
+  .pbox-owner .label {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    font-size: 0.62rem;
+    color: var(--text-secondary);
+    opacity: 0.75;
+  }
+  .pbox-owner .who {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-left: 0.3rem;
+  }
+  .pbox-owner .who.ts { color: var(--accent); }
+
+  .arrow-down {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 12px solid var(--accent);
+    margin: 0.5rem auto;
+  }
+  .arrow-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0.25rem 0;
+  }
+  .phase-label {
+    font-family: var(--font-b);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-align: left;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .phase-label .phase-num {
+    background: var(--accent);
+    color: white;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  /* BANT */
+  .bant-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  @media (max-width: 900px) { .bant-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .bant-grid { grid-template-columns: 1fr; } }
+  .bant-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border-top: 3px solid var(--accent);
+  }
+  .bant-letter {
+    font-family: var(--font-h);
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+    font-weight: 600;
+  }
+  .bant-name {
+    font-family: var(--font-h);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+  }
+  .bant-card ul { padding-left: 1.1rem; margin-top: 0.5rem; }
+  .bant-card li {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+  }
+
+  /* B2C / B2B decision */
+  .decision {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+  }
+  .decision-q {
+    text-align: center;
+    font-family: var(--font-h);
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 1rem;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+  }
+  .decision-branches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  @media (max-width: 700px) { .decision-branches { grid-template-columns: 1fr; } }
+  .decision-branch {
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+  .decision-branch h4 {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-family: var(--font-b);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+  .decision-branch ul { list-style: none; padding: 0; }
+  .decision-branch li {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  .decision-branch li:last-child { border-bottom: none; }
+  .decision-branch li strong { color: var(--text-primary); display: block; margin-bottom: 0.1rem; }
+  .decision-branch li span { color: var(--text-secondary); font-size: 0.85rem; }
+
+  /* Pipeline timeline */
+  .pipeline {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stage:last-child { border-bottom: none; }
+  .stage-num {
+    font-family: var(--font-h);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent);
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-soft);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .stage-body h4 {
+    font-family: var(--font-h);
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+  .stage-body .meta {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+  .stage-body p { font-size: 0.92rem; color: var(--text-secondary); margin: 0; }
+  .stage-body ul { margin: 0.5rem 0 0; padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-secondary); }
+  .stage-body li { margin-bottom: 0.25rem; }
+  .stage-prob {
+    font-family: var(--font-h);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .stage-prob strong { color: var(--accent); font-weight: 600; font-size: 1rem; display: block; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 1rem 0 2rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  th, td {
+    text-align: left;
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  thead th {
+    background: var(--bg-tertiary);
+    font-family: var(--font-b);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--bg-primary); }
+  td.mono { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.83rem; color: var(--accent-hover); }
+  td.center { text-align: center; }
+  .pill-req { display:inline-block; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 12px; padding: 2px 8px; }
+  .pill-later { display:inline-block; font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: 12px; padding: 2px 8px; }
+
+  /* Field group cards */
+  .field-group {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .field-group-header {
+    padding: 1rem 1.5rem;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .field-group-header h4 {
+    margin: 0;
+    font-family: var(--font-h);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .field-group-header .letter {
+    background: var(--accent);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-h);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .field-group-header .count {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-family: var(--font-b);
+    font-weight: 500;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 1rem;
+    padding: 0.85rem 1.5rem;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .field-row:last-child { border-bottom: none; }
+  .field-row .q { font-size: 0.92rem; }
+  .field-row .q strong { display: block; }
+  .field-row .q small { color: var(--text-secondary); font-size: 0.78rem; }
+  .field-row .type { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.78rem; color: var(--text-secondary); }
+
+  /* Callout */
+  .callout {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .callout h4 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1rem; }
+  .callout p { margin: 0; color: var(--text-primary); font-size: 0.95rem; }
+
+  .quote {
+    border-left: 3px solid var(--accent);
+    padding-left: 1.25rem;
+    font-family: var(--font-h);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin: 2rem 0;
+    max-width: 760px;
+  }
+
+  /* SLA pills */
+  .sla-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; }
+  .sla {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  .sla strong { color: var(--text-primary); }
+
+  /* Anchor offset */
+  section[id], div[id].section-divider { scroll-margin-top: 70px; }
+
+  /* ============ DASHBOARD SAMPLE ============ */
+  .dash-wrap {
+    background: var(--text-primary);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    box-shadow: var(--card-shadow);
+  }
+  .dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #2a2a2a;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .dash-title {
+    font-family: var(--font-h);
+    font-size: 1.2rem;
+    color: white;
+    margin: 0;
+  }
+  .dash-meta {
+    font-size: 0.72rem;
+    color: #999;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .dash-grid { grid-template-columns: 1fr; } }
+  .kpi-card {
+    background: #232323;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 1.1rem;
+  }
+  .kpi-label {
+    font-size: 0.7rem;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .kpi-value {
+    font-family: var(--font-h);
+    font-size: 2.1rem;
+    color: white;
+    line-height: 1;
+    font-weight: 600;
+  }
+  .kpi-value.accent { color: var(--accent); }
+  .kpi-delta {
+    font-size: 0.78rem;
+    color: #999;
+    margin-top: 0.4rem;
+  }
+  .kpi-delta.up { color: #6ec27d; }
+  .kpi-delta.down { color: #d96868; }
+  .kpi-delta.flat { color: #c7b878; }
+
+  /* Funnel bars */
+  .funnel { display: flex; flex-direction: column; gap: 0.6rem; }
+  .funnel-row {
+    display: grid;
+    grid-template-columns: 130px 1fr 70px;
+    gap: 1rem;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+  .funnel-label { color: #d4d4d4; }
+  .funnel-bar-wrap { background: #1a1a1a; border-radius: 4px; height: 24px; overflow: hidden; }
+  .funnel-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #f0a97a);
+    border-radius: 4px;
+  }
+  .funnel-value { color: white; font-weight: 600; text-align: right; font-family: var(--font-h); }
+
+  /* Pipeline table sample */
+  .dash-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .dash-table th { color: #999; text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.06em; font-weight: 600; text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #2a2a2a; }
+  .dash-table td { color: #d4d4d4; padding: 0.6rem 0.75rem; border-bottom: 1px solid #232323; }
+  .dash-table tbody tr:last-child td { border-bottom: none; }
+  .dash-table .stage-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    background: #2a2a2a;
+    color: #ccc;
+  }
+  .dash-table .stage-pill.won { background: rgba(110, 194, 125, 0.15); color: #6ec27d; }
+  .dash-table .stage-pill.hot { background: rgba(230, 89, 38, 0.15); color: var(--accent); }
+  .dash-table .stage-pill.warm { background: rgba(199, 184, 120, 0.15); color: #c7b878; }
+  .dash-table .stage-pill.cold { background: rgba(217, 104, 104, 0.15); color: #d96868; }
+  .dash-table td.num { text-align: right; font-family: var(--font-h); color: white; }
+  .dash-table tbody tr:hover td { background: #1a1a1a; }
+
+  /* Mini chart bars */
+  .mini-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 100px;
+    padding-top: 0.5rem;
+  }
+  .mini-bar {
+    flex: 1;
+    background: linear-gradient(180deg, var(--accent), rgba(230, 89, 38, 0.5));
+    border-radius: 3px 3px 0 0;
+    min-height: 4px;
+    position: relative;
+  }
+  .mini-bar.flat { background: linear-gradient(180deg, #5c5c5c, #2a2a2a); }
+  .mini-labels {
+    display: flex;
+    gap: 6px;
+    margin-top: 0.5rem;
+  }
+  .mini-labels span {
+    flex: 1;
+    font-size: 0.65rem;
+    color: #999;
+    text-align: center;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Dashboard subgrid */
+  .dash-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 900px) { .dash-row { grid-template-columns: 1fr; } }
+  .dash-panel {
+    background: #232323;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+  .dash-panel h5 {
+    color: white;
+    font-family: var(--font-h);
+    font-size: 0.95rem;
+    margin: 0 0 0.75rem;
+  }
+
+  /* Report card grid for the catalog */
+  .report-catalog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  @media (max-width: 900px) { .report-catalog { grid-template-columns: 1fr; } }
+  .report-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+  }
+  .report-card:hover { transform: translateY(-3px); box-shadow: var(--card-shadow); }
+  .report-card h4 { font-family: var(--font-h); font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .report-card .audience {
+    display: inline-block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+  .report-card ul { padding-left: 1.1rem; margin-top: 0.5rem; }
+  .report-card li { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.2rem; }
+
+  /* Footer */
+  footer {
+    background: var(--text-primary);
+    color: #999999;
+    padding: 3rem 0;
+    border: none;
+  }
+  footer .container { display: flex; flex-direction: column; gap: 1rem; }
+  footer .footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  footer p { margin: 0; font-size: 0.85rem; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { color: white; }
+  footer .footer-bottom { font-size: 0.75rem; color: #666; border-top: 1px solid #333; padding-top: 1rem; margin-top: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo-wrap">
+      <svg viewBox="0 0 2000 800" xmlns="http://www.w3.org/2000/svg" aria-label="TopSpin">
+        <defs><style>.cls-1 { fill: #e45925; } .cls-2 { fill: #f9ebd0; }</style></defs>
+        <g><g><rect class="cls-1" x="62.3" y="50.3" width="699" height="699"/><path class="cls-2" d="M62.3,352.4v240.9s1.2-1.2,1.2-1.2l207.6-206,360.3,363.1h129.9s0-126.7,0-126.7l-361.4-364.2,207.7-206,2.2-2.1h-242.9S62.3,352.4,62.3,352.4Z"/></g></g>
+        <g><path class="cls-1" d="M881.4,319.5v-29h121.6v29h-44.3v148.4h-32.9v-148.4h-44.3Z"/><path class="cls-1" d="M1116.1,471.4c-12.9,0-25-2.4-36.3-7.2-11.3-4.8-21.2-11.4-29.8-19.8-8.5-8.4-15.2-18.2-20.1-29.4-4.9-11.2-7.3-23.1-7.3-35.9s2.4-24.7,7.3-35.9c4.9-11.2,11.6-21,20.1-29.4,8.5-8.4,18.5-15,29.8-19.8,11.3-4.8,23.4-7.2,36.3-7.2s25.1,2.4,36.4,7.2c11.2,4.8,21.1,11.4,29.7,19.8,8.5,8.4,15.2,18.2,20.1,29.4,4.9,11.2,7.3,23.1,7.3,35.9s-2.4,24.7-7.3,35.9c-4.9,11.2-11.6,21-20.1,29.4-8.5,8.4-18.4,15-29.7,19.8-11.2,4.8-23.3,7.2-36.4,7.2ZM1116.1,440.5c11.2,0,21.3-2.8,30.3-8.3,9.1-5.5,16.3-12.9,21.6-22.3,5.3-9.3,8-19.6,8-30.9s-2.7-21.5-8-30.7c-5.3-9.2-12.5-16.6-21.6-22.1-9.1-5.5-19.2-8.3-30.3-8.3s-21.5,2.8-30.5,8.3c-9.1,5.5-16.2,12.9-21.5,22.2-5.3,9.3-7.9,19.5-7.9,30.8s2.6,21.6,7.9,30.8c5.3,9.3,12.4,16.7,21.5,22.2,9.1,5.5,19.2,8.3,30.5,8.3Z"/><path class="cls-1" d="M1241,467.9v-177.3h51c12.2,0,22.6,1.8,31,5.4,8.5,3.6,15.3,8.4,20.5,14.3,5.2,5.9,9,12.3,11.3,19.3,2.4,7,3.5,13.9,3.5,20.7s-1.2,13.3-3.4,20.2c-2.3,6.9-6.1,13.3-11.3,19.3-5.3,6-12.1,10.8-20.5,14.4-8.4,3.6-18.8,5.4-31.1,5.4h-19.9v58.3h-31.1ZM1272.1,381.6h18.1c9.1,0,16.2-1.6,21.4-4.7,5.2-3.2,8.9-7.1,11.2-11.9,2.3-4.8,3.4-9.8,3.4-14.9s-1.1-9.7-3.2-14.6c-2.2-4.9-5.9-8.9-11.1-12.1-5.3-3.2-12.5-4.8-21.7-4.8h-18.1v63.1Z"/><path class="cls-1" d="M1488.5,471.4c-10.6,0-20.7-2-30-6.1-9.4-4.1-16.8-9-22.4-14.8l8.9-36.3c4.3,7.9,10.6,14.5,18.7,20,8.1,5.5,16.8,8.2,26,8.2s13.9-2.2,18.5-6.6c4.6-4.4,6.9-9.8,6.9-16.3s-1.2-9.3-3.5-12.6c-2.4-3.3-5.1-5.9-8.3-8-3.2-2-5.8-3.6-8.1-4.6l-21.1-10.6c-5.4-2.8-10.8-6.1-16.2-9.9-5.4-3.9-9.9-8.9-13.5-15-3.6-6.1-5.4-13.7-5.4-22.8s2.2-18.3,6.7-25.6c4.5-7.4,10.7-13.1,18.8-17.2,8.1-4.1,17.4-6.2,28.1-6.2s19.4,1.7,27.4,5c8,3.4,14.4,6.9,19.3,10.7l-8.5,35.5c-4.7-6.4-10.6-11.8-17.7-16.2-7.1-4.3-14.4-6.5-21.9-6.5s-12.1,1.8-15.9,5.4c-3.7,3.6-5.6,8.1-5.6,13.5s.8,6.6,2.5,9.3c1.6,2.6,3.8,4.9,6.5,6.8,2.7,1.9,5.6,3.6,8.8,5.2l21.5,10.6c3.3,1.6,7,3.7,11.1,6.3,4.1,2.6,8.2,5.9,12.1,10,3.9,4,7.2,8.9,9.8,14.6,2.6,5.7,3.8,12.5,3.8,20.4s-2.4,19.4-7.2,27.5c-4.8,8.1-11.4,14.5-19.9,19.2-8.5,4.7-18.6,7.1-30.2,7.1Z"/><path class="cls-1" d="M1575,467.9v-177.3h51c12.2,0,22.6,1.8,31,5.4,8.5,3.6,15.3,8.4,20.5,14.3,5.2,5.9,9,12.3,11.3,19.3,2.4,7,3.5,13.9,3.5,20.7s-1.2,13.3-3.4,20.2c-2.3,6.9-6.1,13.3-11.3,19.3-5.3,6-12.1,10.8-20.5,14.4-8.4,3.6-18.8,5.4-31.1,5.4h-19.9v58.3h-31.1ZM1606.1,381.6h18.1c9.1,0,16.2-1.6,21.4-4.7,5.2-3.2,8.9-7.1,11.2-11.9,2.3-4.8,3.4-9.8,3.4-14.9s-1.1-9.7-3.2-14.6c-2.2-4.9-5.9-8.9-11.1-12.1-5.3-3.2-12.5-4.8-21.7-4.8h-18.1v63.1Z"/><path class="cls-1" d="M1721.2,467.9v-177.3h33.1v177.3h-33.1Z"/><path class="cls-1" d="M1937.5,473.8l-110.9-112.9v107h-30v-183.2l110.7,112.7v-106.8h30.1v183.3Z"/></g>
+      </svg>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-pill" href="#overview">Overview</a>
+      <a class="nav-pill" href="#theory">Versión cliente</a>
+      <a class="nav-pill" href="#tech">Versión técnica</a>
+      <a class="nav-pill" href="#fields">Campos</a>
+      <a class="nav-pill" href="#glossary">Glosario</a>
+      <a class="nav-pill" href="#reporting">Reporting</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">TopSpin · ECB · Operativa de Ventas</div>
+    <h1>De lead a <em>cliente recurrente</em>, sin fugas.</h1>
+    <p class="hero-lead">
+      Este es el manual operativo de venta de En Copa de Balón. Define cada paso desde el primer
+      contacto con un lead hasta su conversión en cliente recurrente. El documento tiene dos
+      lecturas: una versión teórica para revisar con el cliente y una versión técnica detallada
+      para uso interno.
+    </p>
+    <div class="meta-row">
+      <span><strong>Cliente:</strong> En Copa de Balón</span>
+      <span><strong>Owner comercial:</strong> Sofia Amor</span>
+      <span><strong>Lead TopSpin:</strong> Jaume Calopa</span>
+      <span><strong>Ref:</strong> TS-OPS-ECB-001</span>
+      <span><strong>Versión:</strong> v1.1 · 12 mayo 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================= -->
+<!-- OVERVIEW · Resumen visual del proceso (cajitas) -->
+<!-- ============================================================= -->
+<section id="overview">
+  <div class="container">
+    <div class="eyebrow">Resumen visual</div>
+    <h2>El proceso de un vistazo</h2>
+    <p class="lead">
+      Esta es la lógica de cajitas. Cada fila representa una fase del recorrido. Las cajas verdes
+      claras son estados normales, las naranjas son momentos de decisión (gates), las oscuras son
+      hitos finales. Si tienes que opinar sobre el proceso, este es el mapa.
+    </p>
+
+    <div class="process">
+      <!-- FASE 1: CAPTACIÓN -->
+      <div class="phase-label"><span class="phase-num">1</span> Captación · Entran los leads</div>
+      <div class="process-row cols-4">
+        <div class="pbox">
+          <div class="pbox-label">Inbound web</div>
+          <h5>Formulario web</h5>
+          <p>~50 leads/mes</p>
+          <div class="pbox-owner"><span class="label">Owner</span><span class="who ts">Sofia (TopSpin)</span></div>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Outbound</div>
+          <h5>Lemlist (LGaaS)</h5>
+          <p>Sequences B2B</p>
+          <div class="pbox-owner"><span class="label">Owner</span><span class="who ts">Sofia (TopSpin)</span></div>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Inbound caliente</div>
+          <h5>Referral</h5>
+          <p>Recomendaciones</p>
+          <div class="pbox-owner"><span class="label">Owner</span><span class="who">En Copa de Balón</span></div>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Inbound directo</div>
+          <h5>Walk-in / llamada</h5>
+          <p>Espacio o teléfono</p>
+          <div class="pbox-owner"><span class="label">Owner</span><span class="who">En Copa de Balón</span></div>
+        </div>
+      </div>
+
+      <div class="arrow-row"><div class="arrow-down"></div></div>
+
+      <!-- FASE 2: TRIAJE -->
+      <div class="phase-label"><span class="phase-num">2</span> Triaje · ¿Quién es este lead?</div>
+      <div class="process-row cols-1">
+        <div class="pbox gate" style="max-width: 480px; margin: 0 auto;">
+          <div class="pbox-label">Decisión</div>
+          <h5>¿B2C (particular) o B2B (empresa)?</h5>
+        </div>
+      </div>
+      <div class="process-row cols-2">
+        <div class="pbox">
+          <div class="pbox-label">Playbook B2C</div>
+          <h5>Particular</h5>
+          <p>SLA &lt;24h · Fin de semana · One-off</p>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Playbook B2B</div>
+          <h5>Empresa</h5>
+          <p>SLA &lt;4h · Entre semana · Alta recurrencia</p>
+        </div>
+      </div>
+
+      <div class="arrow-row"><div class="arrow-down"></div></div>
+
+      <!-- FASE 3: CUALIFICACIÓN -->
+      <div class="phase-label"><span class="phase-num">3</span> Cualificación · Pipeline Qualification</div>
+      <div class="process-row cols-4">
+        <div class="pbox">
+          <div class="pbox-label">Stage 1</div>
+          <h5>New lead</h5>
+          <p>Deal creado · Sofia owner</p>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Stage 2</div>
+          <h5>Contacted</h5>
+          <p>Primer touch &lt;24h</p>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Stage 3</div>
+          <h5>Discovery</h5>
+          <p>Conversación · Rellenando campos</p>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Stage 4 · Gate</div>
+          <h5>Qualified (SQL)</h5>
+          <p>DM identificado + BANT cumplido</p>
+        </div>
+      </div>
+
+      <div class="arrow-row"><div class="arrow-down"></div></div>
+
+      <!-- FASE 4: GATE DE OPORTUNIDAD -->
+      <div class="phase-label"><span class="phase-num">4</span> Gate · ¿Es oportunidad real?</div>
+      <div class="process-row cols-1">
+        <div class="pbox gate accent" style="max-width: 620px; margin: 0 auto;">
+          <div class="pbox-label">Gate de oportunidad</div>
+          <h5>SQL (DM + BANT) + reunión, comida o café agendado</h5>
+        </div>
+      </div>
+
+      <div class="arrow-row"><div class="arrow-down"></div></div>
+
+      <!-- FASE 5: CIERRE -->
+      <div class="phase-label"><span class="phase-num">5</span> Cierre · Pipeline Acquisition</div>
+      <div class="process-row cols-3">
+        <div class="pbox">
+          <div class="pbox-label">Stage 1</div>
+          <h5>Meeting Scheduled</h5>
+          <p>Encuentro en calendario</p>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Stage 2 · Gate</div>
+          <h5>Preparing proposal</h5>
+          <p>12 campos propuesta completos</p>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Stage 3</div>
+          <h5>Proposal sent</h5>
+          <p>Propuesta enviada</p>
+        </div>
+      </div>
+      <div class="process-row cols-3">
+        <div class="pbox">
+          <div class="pbox-label">Stage 4</div>
+          <h5>Negotiation</h5>
+          <p>Iteración · Descuentos</p>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Stage 5</div>
+          <h5>Verbal confirmed</h5>
+          <p>Slot bloqueado</p>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Stage 6</div>
+          <h5>Pending payment</h5>
+          <p>Esperando justificante</p>
+        </div>
+      </div>
+
+      <div class="arrow-row"><div class="arrow-down"></div></div>
+
+      <div class="process-row cols-1">
+        <div class="pbox accent" style="max-width: 420px; margin: 0 auto;">
+          <div class="pbox-label">Hito</div>
+          <h5 style="color:white">Closed Won · Justificante recibido</h5>
+        </div>
+      </div>
+
+      <div class="arrow-row"><div class="arrow-down"></div></div>
+
+      <!-- FASE 6: ACCOUNT MGMT -->
+      <div class="phase-label"><span class="phase-num">6</span> Account Management · Pipeline Growth</div>
+      <div class="process-row cols-3">
+        <div class="pbox">
+          <div class="pbox-label">Stage 1-2</div>
+          <h5>Post-evento</h5>
+          <p>NPS · Check-in cliente</p>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Stage 3-4</div>
+          <h5>Recurrente / Upsell</h5>
+          <p>Siguiente venta activa</p>
+        </div>
+        <div class="pbox">
+          <div class="pbox-label">Stage 5-6</div>
+          <h5>Dormant / Churn</h5>
+          <p>Reactivación o archivo</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>Cómo leer el resto del documento</h4>
+      <p>
+        A continuación dos lecturas del mismo proceso: la <strong>versión teórica</strong> está
+        pensada para enseñar a Bosco y al equipo ECB cómo funcionará el motor comercial sin entrar
+        en HubSpot ni en propiedades técnicas. La <strong>versión técnica</strong> baja al detalle:
+        campos por fase, criterios exactos, SLAs, workflows.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- VERSIÓN CLIENTE · Teórica -->
+<!-- ============================================================= -->
+<div id="theory" class="section-divider">
+  <div class="container">
+    <div class="eyebrow">Versión cliente · Lectura teórica</div>
+    <h2>Cómo va a funcionar la operativa comercial</h2>
+    <p>
+      Esta sección está pensada para revisar con Bosco y el equipo ECB. Explica qué hacemos y por
+      qué, sin entrar en propiedades de HubSpot ni configuraciones técnicas.
+    </p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <h3 style="margin-top:0">Lo que prometemos</h3>
+    <p>
+      TopSpin asume el departamento comercial de ECB de principio a fin. Sofia es la persona que
+      gestiona cada lead desde que entra hasta que paga. Una sola interlocutora con el cliente,
+      una sola fuente de verdad para los datos. Eso es lo que cierra el grifo de las oportunidades
+      perdidas que hoy aparecen en el panel de Bosco sin que nadie las pueda recuperar.
+    </p>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="badge">Promesa 1</div>
+        <h4 style="margin-top:.75rem">Cero leads sin contactar</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          Cualquier lead que entre se contacta en menos de 24h (4h si es B2B). Esto es un SLA, no una
+          intención. Si fallamos, el sistema lo alerta y escala.
+        </p>
+      </div>
+      <div class="card">
+        <div class="badge">Promesa 2</div>
+        <h4 style="margin-top:.75rem">Pipeline limpio</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          Solo lo que de verdad es oportunidad cuenta como oportunidad. No metemos en el funnel
+          intentos vagos. Si BANT no está cualificado y no hay reunión agendada, no es oportunidad.
+        </p>
+      </div>
+      <div class="card">
+        <div class="badge">Promesa 3</div>
+        <h4 style="margin-top:.75rem">Ownership end-to-end</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          Sofia lleva el deal hasta el justificante de pago. Cero handoffs intermedios. El cliente
+          tiene un único punto de contacto comercial.
+        </p>
+      </div>
+    </div>
+
+    <h3>Las seis fases en lenguaje claro</h3>
+    <div class="grid grid-2">
+      <div class="card card-tight">
+        <div class="num">01</div>
+        <h4>Captación</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          Los leads entran por uno de cuatro canales: la web (formulario), Lemlist (outbound B2B),
+          referidos y walk-in. Todos acaban en el mismo sistema. Nada se queda en un email perdido.
+        </p>
+      </div>
+      <div class="card card-tight">
+        <div class="num">02</div>
+        <h4>Triaje</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          Sofia decide si es B2C (particular) o B2B (empresa). El triaje cambia la conversación, el
+          tiempo de respuesta y el potencial de recurrencia.
+        </p>
+      </div>
+      <div class="card card-tight">
+        <div class="num">03</div>
+        <h4>Cualificación</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          Sofia hace discovery para entender el deal. El lead pasa a SQL cuando identificamos al
+          decisor (DM) y se cumple BANT completo. Sin esas dos cosas, no es SQL.
+        </p>
+      </div>
+      <div class="card card-tight">
+        <div class="num">04</div>
+        <h4>Oportunidad</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          El SQL se convierte en oportunidad real cuando tiene un encuentro (reunión, comida o café)
+          agendado en el calendario. La reunión confirma que hay intención de verdad detrás del SQL.
+        </p>
+      </div>
+      <div class="card card-tight">
+        <div class="num">05</div>
+        <h4>Cierre</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          Sofia envía propuesta, negocia dentro del margen autorizado y cierra cuando llega el
+          justificante de pago. Aquí termina el ownership comercial.
+        </p>
+      </div>
+      <div class="card card-tight">
+        <div class="num">06</div>
+        <h4>Account Management</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          El cliente que pagó no se olvida. Sofia hace seguimiento post-evento, mide NPS y trabaja
+          la recurrencia. Aquí se construye el LTV real de ECB.
+        </p>
+      </div>
+    </div>
+
+    <h3>Qué es BANT y por qué lo usamos</h3>
+    <p>
+      BANT es un filtro clásico de cualificación. Cuatro letras, cuatro cosas que tenemos que
+      conocer del lead. Cuando se cumplen las cuatro y tenemos identificado al decisor (DM), el
+      lead pasa a SQL. Sin BANT completo, no es SQL.
+    </p>
+
+    <div class="bant-grid">
+      <div class="bant-card">
+        <div class="bant-letter">B</div>
+        <div class="bant-name">Budget</div>
+        <p style="font-size:.88rem;color:var(--text-secondary);margin-top:.5rem">
+          Hay dinero detrás de la decisión. El lead ya organiza eventos hoy, o tiene presupuesto
+          asignado. Si no se gasta nada en eventos hoy, el proyecto raramente sale.
+        </p>
+      </div>
+      <div class="bant-card">
+        <div class="bant-letter">A</div>
+        <div class="bant-name">Authority</div>
+        <p style="font-size:.88rem;color:var(--text-secondary);margin-top:.5rem">
+          Hablamos con quien decide, o tenemos un camino claro hasta esa persona. Si nadie en la
+          conversación puede aprobar, vamos a perder tiempo.
+        </p>
+      </div>
+      <div class="bant-card">
+        <div class="bant-letter">N</div>
+        <div class="bant-name">Need</div>
+        <p style="font-size:.88rem;color:var(--text-secondary);margin-top:.5rem">
+          Hay un evento concreto: tipo, número de comensales y propósito. No una idea vaga de "a
+          ver si hacemos algo". Esto es lo que nos permite proponer.
+        </p>
+      </div>
+      <div class="bant-card">
+        <div class="bant-letter">T</div>
+        <div class="bant-name">Timing</div>
+        <p style="font-size:.88rem;color:var(--text-secondary);margin-top:.5rem">
+          Hay un horizonte temporal. Si lo necesitan en los próximos 3 meses, prioridad alta. Si es
+          a 12 meses vista, el deal se enfría y se trabaja distinto.
+        </p>
+      </div>
+    </div>
+
+    <div class="quote">
+      "BANT más DM nos da SQL. La reunión agendada nos da la oportunidad. Sin las dos cosas, el
+      deal sigue en cualificación."
+    </div>
+
+    <h3>Cómo lo vamos a medir</h3>
+    <p>
+      Cada fase tiene un KPI. Los revisamos cada semana con Bosco en la reunión de governance.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Fase</th><th>KPI principal</th><th>Target inicial</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Captación</td><td>Leads/mes contactados &lt;24h</td><td>≥ 90% de los leads</td></tr>
+          <tr><td>Cualificación</td><td>Lead → SQL conversion</td><td>≥ 35%</td></tr>
+          <tr><td>Oportunidad</td><td>SQL con reunión agendada</td><td>≥ 80%</td></tr>
+          <tr><td>Cierre</td><td>Win rate (Won / Won+Lost)</td><td>≥ 50%</td></tr>
+          <tr><td>Cierre</td><td>Tiempo medio de Acquisition</td><td>≤ 14 días</td></tr>
+          <tr><td>Cierre</td><td>Ocupación por evento</td><td>≥ 75%</td></tr>
+          <tr><td>Account Mgmt</td><td>NPS post-evento</td><td>≥ 50</td></tr>
+          <tr><td>Account Mgmt</td><td>Repeat rate a 12 meses</td><td>≥ 25%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Dinámicas con Bosco · Revisión del departamento comercial</h3>
+    <p>
+      Reunión recurrente de Jaume con Bosco como Director General de ECB. Una hora cada mes para
+      revisar el estado del departamento comercial fuera del operativo del día a día. No sustituye
+      la reunión semanal con Sofia y Bosco; es la mirada estratégica.
+    </p>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="badge">Cadencia</div>
+        <h4 style="margin-top:.75rem">1h / mes</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          Primer lunes de cada mes. Bloqueada en calendario los 6 meses siguientes para garantizar
+          continuidad y no dejarla a merced de la agenda.
+        </p>
+      </div>
+      <div class="card">
+        <div class="badge">Participantes</div>
+        <h4 style="margin-top:.75rem">Jaume + Bosco</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          Conversación 1:1 de dirección a dirección. Sofia, Adrià o Giacomo se incorporan
+          puntualmente si la agenda lo requiere para un tema concreto.
+        </p>
+      </div>
+      <div class="card">
+        <div class="badge">Formato</div>
+        <h4 style="margin-top:.75rem">Pre-read + discusión</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin:0">
+          Jaume envía un documento ejecutivo 48h antes con los números del mes y los temas de
+          debate. La hora se dedica a conversar, no a presentar slides.
+        </p>
+      </div>
+    </div>
+
+    <h4 style="margin-top:2rem">Agenda tipo de la sesión</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Bloque</th><th>Tiempo</th><th>Qué cubrimos</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Performance del mes</strong></td>
+            <td>15 min</td>
+            <td>Facturación vs plan, win rate, ocupación por espacio, NPS. Δ vs mes anterior. Solo lo que necesita explicación.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Pipeline y forecast</strong></td>
+            <td>10 min</td>
+            <td>Estado del pipeline en Acquisition y Growth. Forecast del mes siguiente y trimestre. Top deals en juego.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Salud del equipo y operativa</strong></td>
+            <td>10 min</td>
+            <td>Funcionamiento de Sofia, dinámica con los hosts, cuellos de botella, decisiones pendientes que necesitan Bosco.</td>
+          </tr>
+          <tr>
+            <td><strong>4. Temas estratégicos</strong></td>
+            <td>20 min</td>
+            <td>Lo que mueve la aguja a 3-12 meses: nuevos espacios, líneas (catering), pricing, partnerships, integraciones técnicas.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Compromisos y acciones</strong></td>
+            <td>5 min</td>
+            <td>Cierre con 3-5 acciones concretas, owner y deadline. Documentadas en HubSpot como tareas asociadas a Bosco / Jaume.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <h4>Por qué esta dinámica importa</h4>
+      <p>La reunión semanal con Sofia y Bosco resuelve operativa. La mensual con Bosco como Director
+      General permite tomar decisiones que afectan al rumbo del departamento: dónde invertimos
+      tiempo, qué experimentamos, qué cambiamos. Sin este espacio, el día a día se come la
+      estrategia y la operación deja de evolucionar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- VERSIÓN TÉCNICA · Detallada -->
+<!-- ============================================================= -->
+<div id="tech" class="section-divider">
+  <div class="container">
+    <div class="eyebrow">Versión técnica · Uso interno TopSpin</div>
+    <h2>Operativa detallada: campos, stages, workflows</h2>
+    <p>
+      Esta sección baja al detalle. Aquí están los campos exactos del Deal, qué se rellena en cada
+      fase, cuándo se dispara cada workflow y qué criterios bloquean el avance.
+    </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid #333">
+      <div>
+        <div style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.4rem">Owner ejecución técnica</div>
+        <p style="color:white;font-family:var(--font-h);font-size:1.2rem;margin:0">Giacomo (TopSpin)</p>
+        <p style="color:#b3b3b3;font-size:.85rem;margin:.25rem 0 0">Implementa y mantiene workflows, integraciones, propiedades custom y configuración HubSpot.</p>
+      </div>
+      <div>
+        <div style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.4rem">Canal de comunicación operativa</div>
+        <p style="color:white;font-family:var(--font-h);font-size:1.2rem;margin:0">#comercial-ecb (Slack)</p>
+        <p style="color:#b3b3b3;font-size:.85rem;margin:.25rem 0 0">Todos los workflows que disparan notificaciones envían al canal. Visibilidad completa del equipo.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. SOURCES -->
+<section id="sources">
+  <div class="container">
+    <div class="eyebrow">Técnica · Fase 1</div>
+    <h2>Lead sources y entry workflows</h2>
+    <p class="lead">
+      Cuatro canales alimentan el pipeline. Cada uno setea un valor distinto en
+      <code>lead_source_detail</code> que el sistema usa para routing y scoring.
+    </p>
+
+    <div class="grid grid-2">
+      <div class="card card-tight">
+        <div class="badge">Inbound web</div>
+        <h4 style="margin-top:.75rem">Formulario web</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem">
+          Source: <code>web_form</code>. ~50 leads/mes. Hoy van a un Google Sheets temporal
+          gestionado por Bosco. Después integramos HS forms directos.
+        </p>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin-bottom:.5rem">
+          <strong>Workflow:</strong> WF-01 (Inbound lead routing). Crea Deal en Qualification stage
+          New lead, asigna Sofia, dispara cronómetro SLA 24h.
+        </p>
+        <p style="margin-bottom:0;font-size:.8rem"><span style="text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--text-secondary);font-size:.7rem">Owner</span> <span style="font-weight:600;color:var(--accent);margin-left:.3rem">Sofia (TopSpin)</span></p>
+      </div>
+      <div class="card card-tight">
+        <div class="badge">Outbound</div>
+        <h4 style="margin-top:.75rem">Lemlist (LGaaS)</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem">
+          Source: <code>lemlist_outbound</code>. Sequences B2B (email + LinkedIn). Reply positiva
+          dispara webhook.
+        </p>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin-bottom:.5rem">
+          <strong>Workflow:</strong> WF-03. Crea Deal en stage Contacted (no New lead, ya hubo
+          touch). Guarda <code>lemlist_campaign_id</code>.
+        </p>
+        <p style="margin-bottom:0;font-size:.8rem"><span style="text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--text-secondary);font-size:.7rem">Owner</span> <span style="font-weight:600;color:var(--accent);margin-left:.3rem">Sofia (TopSpin)</span></p>
+      </div>
+      <div class="card card-tight">
+        <div class="badge">Inbound caliente</div>
+        <h4 style="margin-top:.75rem">Referral</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem">
+          Source: <code>referral</code>. Recomendaciones, contactos del equipo, partners. +10 puntos
+          en lead scoring.
+        </p>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin-bottom:.5rem">
+          <strong>Origen:</strong> entrada por equipo ECB. Bosco o host crea el Contact con
+          <code>referrer_contact</code> asociado. Pasa a Sofia para gestión comercial.
+        </p>
+        <p style="margin-bottom:0;font-size:.8rem"><span style="text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--text-secondary);font-size:.7rem">Owner</span> <span style="font-weight:600;color:var(--text-primary);margin-left:.3rem">En Copa de Balón</span></p>
+      </div>
+      <div class="card card-tight">
+        <div class="badge">Inbound directo</div>
+        <h4 style="margin-top:.75rem">Walk-in / llamada</h4>
+        <p style="color:var(--text-secondary);font-size:.92rem">
+          Source: <code>walk_in</code>. Clientes que pasan o llaman al espacio.
+        </p>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin-bottom:.5rem">
+          <strong>Origen:</strong> equipo ECB. Bosco o el host crea el Contact + Deal. Pasa a Sofia
+          para gestión comercial.
+        </p>
+        <p style="margin-bottom:0;font-size:.8rem"><span style="text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--text-secondary);font-size:.7rem">Owner</span> <span style="font-weight:600;color:var(--text-primary);margin-left:.3rem">En Copa de Balón</span></p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>SLA escalation (WF-02)</h4>
+      <p>Si un Deal queda en stage New lead más de 24h sin pasar a Contacted, WF-02 publica alerta
+      en <code>#comercial-ecb</code> mencionando a Sofia y Jaume, crea tarea de seguimiento y marca
+      el Deal con tag <code>SLA_BREACH</code>. Es la red de seguridad: sin esto no podemos garantizar
+      la promesa de no perder leads. <strong>Ejecutado por Giacomo.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. B2C/B2B -->
+<section id="routing" class="bg-alt">
+  <div class="container">
+    <div class="eyebrow">Técnica · Fase 2</div>
+    <h2>Triaje B2C / B2B</h2>
+    <p class="lead">
+      El primer corte que hace Sofia. Cambia playbook, SLA y scoring inicial. Se setea durante el
+      stage Contacted.
+    </p>
+
+    <div class="decision">
+      <div class="decision-q">¿Quién paga el evento? ¿Persona física o empresa con CIF?</div>
+      <div class="decision-branches">
+        <div class="decision-branch">
+          <h4>B2C · Particular</h4>
+          <ul>
+            <li><strong>Tipos</strong><span>Cumpleaños, aniversario, cena privada, boda, despedida.</span></li>
+            <li><strong>Día preferido</strong><span>Fin de semana o festivos.</span></li>
+            <li><strong>Ciclo</strong><span>Corto. 1-3 semanas desde lead hasta evento.</span></li>
+            <li><strong>Recurrencia</strong><span>Baja. One-off típico.</span></li>
+            <li><strong>SLA primer contacto</strong><span>&lt;24h.</span></li>
+            <li><strong>Field</strong><span><code>b2b_or_b2c = b2c</code></span></li>
+          </ul>
+        </div>
+        <div class="decision-branch">
+          <h4>B2B · Empresa</h4>
+          <ul>
+            <li><strong>Tipos</strong><span>Cena corporativa, team building, presentación, networking.</span></li>
+            <li><strong>Día preferido</strong><span>Entre semana (foco estratégico del MVP).</span></li>
+            <li><strong>Ciclo</strong><span>Medio. 3-8 semanas. Aprobaciones internas.</span></li>
+            <li><strong>Recurrencia</strong><span>Alta. Eventos trimestrales o anuales.</span></li>
+            <li><strong>SLA primer contacto</strong><span>&lt;4h en horario laboral.</span></li>
+            <li><strong>Field</strong><span><code>b2b_or_b2c = b2b</code> · +20 puntos scoring</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. QUALIFICATION FIELDS -->
+<section id="qualification">
+  <div class="container">
+    <div class="eyebrow">Técnica · Fase 3</div>
+    <h2>Cualificación: campos por fase del ciclo</h2>
+    <p class="lead">
+      Los campos del Deal se rellenan en dos momentos distintos. Los <strong>requeridos para
+      declarar SQL</strong> son los mínimos para mover al gate de oportunidad. El resto se
+      completan más adelante, en la fase de preparación de propuesta.
+    </p>
+
+    <h3 style="margin-top:0">Campos requeridos para SQL (mínimo BANT)</h3>
+    <p style="color:var(--text-secondary);max-width:760px">
+      Estos son los tres campos sin los que Sofia no puede declarar un lead como Qualified. El
+      sistema bloquea el avance del Deal a stage Qualified si alguno falta.
+    </p>
+
+    <div class="field-group">
+      <div class="field-group-header">
+        <h4><span class="letter">B</span> Budget <span class="count">1 campo · SQL</span></h4>
+        <span class="pill-req">Requerido para SQL</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>¿Ya están haciendo eventos hoy?</strong><small>Señal de que hay presupuesto y proceso. Sin gasto previo, el ciclo se alarga mucho.</small></div>
+        <div class="type">Select</div>
+        <span class="pill-req">SQL</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-group-header">
+        <h4><span class="letter">A</span> Authority <span class="count">1 campo · SQL</span></h4>
+        <span class="pill-req">Requerido para SQL</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>¿Quién sería el decisor de un eventual cambio de proveedor / contratación?</strong><small>Identificar al decisor o el camino hacia él. Si no aparece, el deal no avanza.</small></div>
+        <div class="type">Multiselect</div>
+        <span class="pill-req">SQL</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-group-header">
+        <h4><span class="letter">N</span> Need <span class="count">2 campos · SQL</span></h4>
+        <span class="pill-req">Requerido para SQL</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Tipos de evento que organizan</strong><small>Cumpleaños, corporativo, boda, team building, presentación, networking, otro.</small></div>
+        <div class="type">Multiselect</div>
+        <span class="pill-req">SQL</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Número de comensales</strong><small>Estimación inicial. Permite cruzar con ticket mínimo del espacio.</small></div>
+        <div class="type">Number</div>
+        <span class="pill-req">SQL</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-group-header">
+        <h4><span class="letter">T</span> Timing <span class="count">1 campo · SQL</span></h4>
+        <span class="pill-req">Requerido para SQL</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>¿Lo quieren en menos de 3 meses?</strong><small>Horizonte temporal del evento. Define prioridad y trato.</small></div>
+        <div class="type">Select</div>
+        <span class="pill-req">SQL</span>
+      </div>
+    </div>
+
+    <h3>Campos requeridos para preparar propuesta</h3>
+    <p style="color:var(--text-secondary);max-width:760px">
+      Estos campos completan el cuadro del deal. Se rellenan después de declarar SQL, durante la
+      fase de preparación de propuesta. El sistema bloquea el avance a Proposal sent si faltan.
+    </p>
+
+    <div class="field-group">
+      <div class="field-group-header">
+        <h4><span class="letter">B</span> Budget <span class="count">2 campos · Propuesta</span></h4>
+        <span class="pill-later">Para propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Presupuesto orientativo (rango)</strong><small>Por persona o total. Si el cliente no lo dice, Sofia propone un anclaje.</small></div>
+        <div class="type">Currency range</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Inversión actual en eventos / catering</strong><small>Volumen anual que dedica hoy. Útil para tamaño del deal y para upsell.</small></div>
+        <div class="type">Currency</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-group-header">
+        <h4><span class="letter">A</span> Authority <span class="count">3 campos · Propuesta</span></h4>
+        <span class="pill-later">Para propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Nombre del contacto principal</strong><small>El interlocutor habitual, no necesariamente el decisor.</small></div>
+        <div class="type">Text</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Rol del contacto en la empresa</strong><small>Cargo concreto. Marca si es decisor, influencer o ejecutor.</small></div>
+        <div class="type">Text</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Otros stakeholders involucrados</strong><small>Quién más opina o aprueba (finanzas, ops, marketing).</small></div>
+        <div class="type">Long text</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-group-header">
+        <h4><span class="letter">N</span> Need <span class="count">4 campos · Propuesta</span></h4>
+        <span class="pill-later">Para propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>¿Cuántos eventos hacen al año?</strong><small>Volumen total. Define el tamaño del cliente como cuenta recurrente.</small></div>
+        <div class="type">Number</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Espacio preferido o recomendado</strong><small>Porcos, Margaritos, Manoleja, otro. Cruzar con tamaño y formato.</small></div>
+        <div class="type">Lookup Espacio</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Restricciones dietéticas</strong><small>Alergias, vegetariano, vegano, sin gluten, kosher, halal.</small></div>
+        <div class="type">Multi-checkbox</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Requisitos especiales del evento</strong><small>AV, decoración, música, photo booth, hora extendida, etc.</small></div>
+        <div class="type">Long text</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-group-header">
+        <h4><span class="letter">T</span> Timing <span class="count">3 campos · Propuesta</span></h4>
+        <span class="pill-later">Para propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Fecha propuesta del evento</strong><small>Día concreto o ventana. Crítico para cruzar con availability.</small></div>
+        <div class="type">Date / Date range</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Fecha límite de decisión</strong><small>Cuándo necesitan tener la propuesta cerrada.</small></div>
+        <div class="type">Date</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+      <div class="field-row">
+        <div class="q"><strong>Patrón de recurrencia</strong><small>One-off, mensual, trimestral, anual. Alimenta Growth pipeline.</small></div>
+        <div class="type">Dropdown</div>
+        <span class="pill-later">Propuesta</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>Resumen de la lógica</h4>
+      <p>
+        <strong>5 campos para declarar SQL</strong> (BANT mínimo): ¿hacen eventos hoy?, decisor,
+        tipos de evento, # comensales, ¿lo quieren en &lt;3 meses?.
+        <strong>12 campos adicionales para preparar propuesta</strong>: budget detallado, contacto y
+        stakeholders, espacio, restricciones, fechas concretas, patrón de recurrencia.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. OPPORTUNITY GATE -->
+<section id="opportunity" class="bg-alt">
+  <div class="container">
+    <div class="eyebrow">Técnica · Fase 4</div>
+    <h2>Gate de oportunidad: cuándo un SQL pasa a Acquisition</h2>
+    <p class="lead">
+      El stage Qualified (SQL) ya implica que tenemos al DM identificado y BANT cumplido (los 5
+      campos requeridos se completaron durante Discovery). El gate hacia Acquisition añade una
+      sola condición adicional: encuentro agendado en el calendario.
+    </p>
+
+    <div class="grid grid-2">
+      <div>
+        <h3 style="margin-top:0">Ya validado en SQL · BANT + DM</h3>
+        <ul style="padding-left:1.2rem;color:var(--text-secondary)">
+          <li>Budget: <code>events_today_yes_no</code> respondido.</li>
+          <li>Authority: <code>decision_maker</code> identificado.</li>
+          <li>Need: <code>event_types</code> + <code>expected_diners</code> declarados.</li>
+          <li>Timing: <code>under_3_months</code> respondido.</li>
+        </ul>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin-top:.75rem;font-style:italic">
+          Si alguno de estos cinco falla, el Deal no pudo llegar a SQL y por tanto no entra en
+          este gate.
+        </p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Gate adicional · Encuentro agendado</h3>
+        <ul style="padding-left:1.2rem;color:var(--text-secondary)">
+          <li><code>meeting_scheduled = true</code></li>
+          <li><code>meeting_date</code> en el calendario.</li>
+          <li><code>meeting_type</code>: llamada, visita al espacio, comida o café.</li>
+          <li>Confirmado en agenda compartida con el lead.</li>
+        </ul>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin-top:.75rem;font-style:italic">
+          Esta es la condición que mueve el Deal de Qualified a Proposal sent en Acquisition.
+        </p>
+      </div>
+    </div>
+
+    <h3>Formatos de encuentro</h3>
+    <div class="grid grid-3">
+      <div class="card card-tight">
+        <h4>Llamada formal</h4>
+        <p style="color:var(--text-secondary);font-size:.9rem;margin:0">
+          Videollamada o teléfono. Agenda compartida.
+          Mejor para B2B remoto o leads fuera de Madrid.
+        </p>
+      </div>
+      <div class="card card-tight">
+        <h4>Visita al espacio</h4>
+        <p style="color:var(--text-secondary);font-size:.9rem;margin:0">
+          Recorrido por Porcos, Margaritos o Manoleja con el host. Suele cerrar el deal cuando el
+          lead ve el lugar. Coordinar con Hannah o Abdel.
+        </p>
+      </div>
+      <div class="card card-tight">
+        <h4>Comida o café</h4>
+        <p style="color:var(--text-secondary);font-size:.9rem;margin:0">
+          Encuentro informal. Funciona muy bien con decisores B2B y referrals.
+          Sofia decide en función del tier del lead.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>El error a evitar</h4>
+      <p>Mover un Deal a Acquisition solo porque el lead "parece interesado". La regla es simple:
+      si no es SQL (DM + BANT) y no hay reunión en el calendario, no es oportunidad. Esa
+      disciplina es lo que mantiene el pipeline limpio y los forecast creíbles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CLOSING -->
+<section id="closing">
+  <div class="container">
+    <div class="eyebrow">Técnica · Fase 5</div>
+    <h2>Pipeline Acquisition: del meeting al cierre</h2>
+    <p class="lead">
+      Es donde Sofia cierra. Aquí es donde el ownership end-to-end es más crítico: nadie más toca
+      el deal hasta que llega el justificante de pago.
+    </p>
+
+    <div class="pipeline">
+      <div class="stage">
+        <div class="stage-num">1</div>
+        <div class="stage-body">
+          <h4>Meeting Scheduled</h4>
+          <div class="meta">Encuentro agendado en calendario</div>
+          <p>El SQL entra a Acquisition cuando hay reunión, comida o café confirmado en calendario.
+          Sofia prepara el encuentro: revisa contexto del Deal, prepara preguntas, define objetivo.
+          Si el cliente cancela, el Deal vuelve a Qualified hasta reagendar.</p>
+        </div>
+        <div class="stage-prob"><strong>25%</strong>probabilidad</div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">2</div>
+        <div class="stage-body">
+          <h4>Preparing proposal</h4>
+          <div class="meta">Gate · Completando información post-meeting</div>
+          <p>El encuentro ya pasó. Sofia procesa lo aprendido y completa los 12 campos de propuesta
+          (budget detallado, contacto, stakeholders, espacio, restricciones, fechas concretas,
+          recurrencia). El sistema bloquea el avance a Proposal sent hasta que estén todos.</p>
+          <ul>
+            <li>Si después del meeting falta info crítica, Sofia agenda follow-up rápido en lugar de improvisar.</li>
+            <li>Availability validada en The Fork / Cover antes de proponer fecha.</li>
+            <li>Si aplica descuento &gt; umbral, dispara WF-05 (aprobación de Bosco) en este stage.</li>
+          </ul>
+        </div>
+        <div class="stage-prob"><strong>40%</strong>probabilidad</div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">3</div>
+        <div class="stage-body">
+          <h4>Proposal sent</h4>
+          <div class="meta">Propuesta formal entregada</div>
+          <p>Sofia envía propuesta personalizada con menú o paquete del libro de oferta + precio,
+          adaptado a lo que dijo el cliente en el meeting.</p>
+        </div>
+        <div class="stage-prob"><strong>55%</strong>probabilidad</div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">4</div>
+        <div class="stage-body">
+          <h4>Negotiation</h4>
+          <div class="meta">Iteración sobre la propuesta</div>
+          <p>Cliente pide ajustes: fecha, menú, precio. Sofia opera dentro del margen autorizado.
+          Si pide descuento &gt; umbral, pasa a aprobación. Si pide ajuste de menú, coordina con
+          Amber.</p>
+          <ul>
+            <li>Documenta todos los cambios en notas del Deal.</li>
+            <li>Re-envía propuesta v2 si la negociación es seria.</li>
+            <li>Limita iteraciones: máximo 3 versiones de propuesta antes de cerrar o descartar.</li>
+          </ul>
+        </div>
+        <div class="stage-prob"><strong>70%</strong>probabilidad</div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">5</div>
+        <div class="stage-body">
+          <h4>Verbal confirmed</h4>
+          <div class="meta">Cliente dice sí</div>
+          <p>Aceptación verbal. Sofia bloquea el slot en The Fork/Cover. Marca
+          <code>availability_checked = true</code>. Envía contrato y condiciones de pago.</p>
+        </div>
+        <div class="stage-prob"><strong>85%</strong>probabilidad</div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">6</div>
+        <div class="stage-body">
+          <h4>Pending payment</h4>
+          <div class="meta">Esperando justificante</div>
+          <p>Sofia hace seguimiento cada 48h. El slot está bloqueado pero no garantizado hasta el
+          pago. Si pasan 7 días sin pago, escalado a Jaume.</p>
+        </div>
+        <div class="stage-prob"><strong>92%</strong>probabilidad</div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">7</div>
+        <div class="stage-body">
+          <h4>Closed Won</h4>
+          <div class="meta">Justificante recibido · Cierre comercial</div>
+          <p>Pago confirmado. WF-06 dispara handoff automático al Host del espacio, crea Deal nuevo
+          en pipeline Growth (stage Event delivered) y envía email de confirmación al cliente.
+          Aquí termina el ownership comercial de Sofia.</p>
+        </div>
+        <div class="stage-prob"><strong>100%</strong>probabilidad</div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">8</div>
+        <div class="stage-body">
+          <h4>Closed Lost</h4>
+          <div class="meta">Cerrado sin cierre</div>
+          <p>Deal perdido. Razón obligatoria en <code>lost_reason</code>. Si el motivo es recuperable
+          (fecha no encajaba, presupuesto justo), WF mueve a Nurture para retomar en 3 meses.</p>
+        </div>
+        <div class="stage-prob"><strong>0%</strong>probabilidad</div>
+      </div>
+    </div>
+
+    <h3>Pricing y aprobación de descuentos</h3>
+    <div class="grid grid-2">
+      <div class="card">
+        <h4>Hasta X% de descuento</h4>
+        <p style="color:var(--text-secondary)">
+          Zona de autonomía de Sofia. Cierra sin necesidad de aprobación. El umbral X% se cierra
+          entre Jaume y Bosco antes del 18 de mayo.
+        </p>
+        <p style="color:var(--text-secondary);margin:0">
+          Aplica el descuento, actualiza <code>discount_percent</code> y
+          <code>discount_approval_status = not_needed</code>, y avanza el deal.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Por encima del X%</h4>
+        <p style="color:var(--text-secondary)">
+          WF-05 cambia <code>discount_approval_status</code> a <code>pending</code> y publica
+          solicitud en <code>#comercial-ecb</code> mencionando a Bosco, con notificación email
+          paralela. El Deal queda bloqueado hasta su respuesta.
+        </p>
+        <p style="color:var(--text-secondary);margin:0">
+          Bosco aprueba o rechaza desde HubSpot. Sofia retoma según decisión. Cualquier excepción
+          escala a Jaume.
+        </p>
+      </div>
+    </div>
+
+    <h3>SLAs del cierre</h3>
+    <div class="sla-row">
+      <div class="sla"><strong>Propuesta:</strong> &lt;48h desde reunión cerrada</div>
+      <div class="sla"><strong>Respuesta a contraoferta:</strong> &lt;24h</div>
+      <div class="sla"><strong>Seguimiento de pago:</strong> cada 48h</div>
+      <div class="sla"><strong>Aprobación descuento:</strong> &lt;24h (Bosco)</div>
+      <div class="sla"><strong>Escalado por impago:</strong> 7 días</div>
+    </div>
+
+    <h3>Handoff a producción (WF-06)</h3>
+    <p>Cuando un Deal pasa a Closed Won, el workflow ejecuta automáticamente:</p>
+    <ul style="padding-left:1.2rem;color:var(--text-secondary)">
+      <li>Crea Deal en el pipeline Growth con stage Event delivered.</li>
+      <li>Notifica al Host asignado (Hannah, Abdel u otro según el espacio) con todos los detalles del evento.</li>
+      <li>Envía email de confirmación al cliente con resumen del evento y datos del host.</li>
+      <li>Bloquea definitivamente el slot en The Fork/Cover.</li>
+      <li>Actualiza <code>payment_received_at</code> con timestamp.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. ACCOUNT MGMT -->
+<section id="account" class="bg-alt">
+  <div class="container">
+    <div class="eyebrow">Técnica · Fase 6</div>
+    <h2>Pipeline Growth: account management</h2>
+    <p class="lead">
+      Donde se construye el LTV. Sofia sigue siendo owner, con review semanal de Jaume.
+    </p>
+
+    <div class="pipeline">
+      <div class="stage">
+        <div class="stage-num">1</div>
+        <div class="stage-body">
+          <h4>Event delivered</h4>
+          <div class="meta">Día del evento + 24h</div>
+          <p>El evento se ejecuta. El Host confirma fin de evento en HS. Arranca la secuencia de
+          feedback post-evento liderada por Sofia (ver detalle abajo).</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">2</div>
+        <div class="stage-body">
+          <h4>Post-event follow-up</h4>
+          <div class="meta">T+1 a T+30 · Secuencia de feedback</div>
+          <p>Sofia ejecuta una secuencia ordenada de tareas con dos objetivos claros: recoger
+          feedback estructurado del evento y cerrar meeting para la próxima oportunidad.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">3</div>
+        <div class="stage-body">
+          <h4>Recurring opportunity</h4>
+          <div class="meta">Clientes con patrón recurrente</div>
+          <p>Si <code>recurring_event_pattern</code> ≠ one_off, el contacto entra en seguimiento
+          regular. WF-08 dispara recordatorio cuando <code>next_renewal_date</code> está a 30 días.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">4</div>
+        <div class="stage-body">
+          <h4>Upsell in progress</h4>
+          <div class="meta">Activa nueva venta</div>
+          <p>Sofia trabaja una nueva oportunidad concreta. Si entra en negociación seria, crea
+          Deal nuevo en pipeline Acquisition (no se reutiliza el Deal anterior).</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">5</div>
+        <div class="stage-body">
+          <h4>Dormant</h4>
+          <div class="meta">6 meses sin actividad</div>
+          <p>WF-09 mueve el Deal aquí automáticamente. Inicia secuencia de reactivación (3 emails en
+          +1, +7 y +21 días). Si responde, Sofia retoma. Si no, se archiva.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">6</div>
+        <div class="stage-body">
+          <h4>Churned</h4>
+          <div class="meta">Cliente no recuperable</div>
+          <p>Razón de churn documentada. Cliente se mantiene en el sistema para análisis. Si vuelve
+          por iniciativa propia, reactivamos el Deal.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>Secuencia de feedback post-evento</h3>
+    <p style="color:var(--text-secondary)">
+      Sofia lidera esta secuencia para todos los eventos en stage Event delivered. Las tareas se
+      crean automáticamente en su backlog (WF-07) con fecha programada. Dos objetivos: feedback
+      estructurado del evento y meeting para próxima oportunidad.
+    </p>
+
+    <div class="pipeline" style="margin-top:1rem">
+      <div class="stage">
+        <div class="stage-num" style="background:white;border:2px solid var(--accent);color:var(--accent)">T+1</div>
+        <div class="stage-body">
+          <h4>Check-in caliente (24h post-evento)</h4>
+          <div class="meta">Tarea automática · Canal: WhatsApp o llamada corta</div>
+          <p>Mensaje breve y humano: "¿Qué tal fue? ¿Algo destacable?" El objetivo es capturar la
+          impresión inmediata cuando aún está fresca. No vender, solo escuchar. Sofia anota en el
+          Deal cualquier reacción relevante.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num" style="background:white;border:2px solid var(--accent);color:var(--accent)">T+3</div>
+        <div class="stage-body">
+          <h4>Email de recap con material</h4>
+          <div class="meta">Tarea automática · Canal: email</div>
+          <p>Sofia envía email con fotos del evento (si las hay), agradecimiento personalizado y
+          recap breve. Cierre del email: pregunta abierta sobre cómo lo vivió el equipo del cliente.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num" style="background:white;border:2px solid var(--accent);color:var(--accent)">T+7</div>
+        <div class="stage-body">
+          <h4>NPS automatizado (WF-07)</h4>
+          <div class="meta">Workflow · Encuesta NPS estructurada</div>
+          <p>Email automático con encuesta NPS (0-10) más 2 preguntas abiertas: qué funcionó mejor,
+          qué mejorarían. Si NPS ≤ 6, alerta inmediata a Sofia para escalar y llamar.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num" style="background:white;border:2px solid var(--accent);color:var(--accent)">T+14</div>
+        <div class="stage-body">
+          <h4>Llamada de feedback en profundidad</h4>
+          <div class="meta">Tarea automática · Canal: llamada o videollamada</div>
+          <p>Conversación de 15-20 min para entender el feedback con detalle. Sofia documenta en el
+          Deal: qué funcionó, qué no, qué pedirían distinto, qué otros eventos están planificando.
+          Es la base para la siguiente oportunidad.</p>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="stage-num" style="background:var(--accent);color:white">T+30</div>
+        <div class="stage-body">
+          <h4>Meeting para próxima oportunidad</h4>
+          <div class="meta">Tarea automática · Objetivo: agendar siguiente encuentro</div>
+          <p>Sofia agenda reunión, comida o café para abrir la siguiente conversación. Si hay
+          interés concreto, crea Deal nuevo directamente en pipeline Acquisition (stage Meeting
+          Scheduled). Si no hay interés inmediato, el Deal pasa a Recurring opportunity con
+          <code>next_renewal_date</code> estimada.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>Por qué importa esta secuencia</h4>
+      <p>Sin estructura post-evento, los clientes recurrentes se pierden por inercia. La secuencia
+      garantiza que cada evento cerrado genere feedback accionable y, cuando hay base para ello,
+      una conversación abierta sobre el siguiente. Es la palanca real de LTV de ECB.</p>
+    </div>
+
+    <h3>Disciplinas clave de account management</h3>
+    <div class="grid grid-3">
+      <div class="card card-tight">
+        <div class="badge">Hábito semanal</div>
+        <h4 style="margin-top:.75rem">Revisión Tier 1</h4>
+        <p style="color:var(--text-secondary);font-size:.9rem;margin:0">
+          Sofia revisa cada lunes las Companies con <code>account_tier = tier_1</code>. Toca con
+          mensaje, no comercial, una vez al mes.
+        </p>
+      </div>
+      <div class="card card-tight">
+        <div class="badge">Hábito mensual</div>
+        <h4 style="margin-top:.75rem">Re-activación cold</h4>
+        <p style="color:var(--text-secondary);font-size:.9rem;margin:0">
+          Filtro de Deals en Dormant con NPS alto previo. Sofia escoge 5 y los toca personalmente
+          en vez de dejar la sequence automática.
+        </p>
+      </div>
+      <div class="card card-tight">
+        <div class="badge">Hábito trimestral</div>
+        <h4 style="margin-top:.75rem">Calendario corporativo</h4>
+        <p style="color:var(--text-secondary);font-size:.9rem;margin:0">
+          Coordinar con Bosco la calendarización de eventos B2B (cenas de verano, fin de año, etc.)
+          y abrir conversaciones con cuentas que repitieron el año anterior.
+        </p>
+      </div>
+    </div>
+
+    <h3>Tiering de cuentas B2B</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tier</th><th>Criterio</th><th>Tratamiento</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Tier 1</strong></td><td>2+ eventos cerrados o 1 evento de 50+ comensales</td><td>Revisión semanal. Touch personal mensual. Sofia conoce al decisor.</td></tr>
+          <tr><td><strong>Tier 2</strong></td><td>1 evento cerrado o pipeline activo &gt; 5k</td><td>Revisión quincenal. Touch trimestral. NPS y re-engagement automatizados.</td></tr>
+          <tr><td><strong>Tier 3</strong></td><td>Cliente puntual, sin patrón recurrente</td><td>Sequence de nurture estándar. Re-activación a 6 meses si no convierte.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FIELDS REFERENCE -->
+<section id="fields" class="bg-secondary">
+  <div class="container">
+    <div class="eyebrow">Diccionario de datos</div>
+    <h2>Tabla maestra de campos del Deal</h2>
+    <p class="lead">
+      Los campos custom del objeto Deal en HubSpot, mapeados a la fase donde se rellenan y si son
+      requeridos para SQL o para propuesta.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Campo</th><th>Tipo</th><th>Fase</th><th>Categoría</th><th>Bloqueo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">lead_source_detail</td><td>Dropdown</td><td>Captación</td><td>Sistema</td><td><span class="pill-req">SQL</span></td></tr>
+          <tr><td class="mono">b2b_or_b2c</td><td>Dropdown</td><td>Contacted</td><td>Triaje</td><td><span class="pill-req">SQL</span></td></tr>
+          <tr><td class="mono">events_today_yes_no</td><td>Select</td><td>Discovery</td><td>Budget</td><td><span class="pill-req">SQL</span></td></tr>
+          <tr><td class="mono">decision_maker</td><td>Multiselect</td><td>Discovery</td><td>Authority</td><td><span class="pill-req">SQL</span></td></tr>
+          <tr><td class="mono">event_types</td><td>Multiselect</td><td>Discovery</td><td>Need</td><td><span class="pill-req">SQL</span></td></tr>
+          <tr><td class="mono">expected_diners</td><td>Number</td><td>Discovery</td><td>Need</td><td><span class="pill-req">SQL</span></td></tr>
+          <tr><td class="mono">under_3_months</td><td>Select</td><td>Discovery</td><td>Timing</td><td><span class="pill-req">SQL</span></td></tr>
+          <tr><td class="mono">meeting_scheduled</td><td>Boolean</td><td>Qualified</td><td>Gate oportunidad</td><td><span class="pill-req">Acquisition</span></td></tr>
+          <tr><td class="mono">meeting_date</td><td>Datetime</td><td>Qualified</td><td>Gate oportunidad</td><td><span class="pill-req">Acquisition</span></td></tr>
+          <tr><td class="mono">meeting_type</td><td>Dropdown</td><td>Qualified</td><td>Gate oportunidad</td><td><span class="pill-req">Acquisition</span></td></tr>
+          <tr><td class="mono">budget_range</td><td>Currency range</td><td>Preparing proposal</td><td>Budget</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">events_annual_spend</td><td>Currency</td><td>Preparing proposal</td><td>Budget</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">contact_name</td><td>Text</td><td>Preparing proposal</td><td>Authority</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">contact_role</td><td>Text</td><td>Preparing proposal</td><td>Authority</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">other_stakeholders</td><td>Long text</td><td>Preparing proposal</td><td>Authority</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">events_per_year</td><td>Number</td><td>Preparing proposal</td><td>Need</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">preferred_space</td><td>Lookup Espacio</td><td>Preparing proposal</td><td>Need</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">dietary_constraints</td><td>Multi-checkbox</td><td>Preparing proposal</td><td>Need</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">special_requirements</td><td>Long text</td><td>Preparing proposal</td><td>Need</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">event_date</td><td>Date / range</td><td>Preparing proposal</td><td>Timing</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">decision_timeline</td><td>Date</td><td>Preparing proposal</td><td>Timing</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">recurring_event_pattern</td><td>Dropdown</td><td>Preparing proposal</td><td>Timing</td><td><span class="pill-later">Propuesta</span></td></tr>
+          <tr><td class="mono">availability_checked</td><td>Boolean</td><td>Proposal sent</td><td>Cierre</td><td><span class="pill-later">Verbal conf.</span></td></tr>
+          <tr><td class="mono">discount_percent</td><td>Number</td><td>Negotiation</td><td>Cierre</td><td><span class="pill-later">Closed Won</span></td></tr>
+          <tr><td class="mono">discount_approval_status</td><td>Dropdown</td><td>Negotiation</td><td>Cierre</td><td><span class="pill-later">Closed Won</span></td></tr>
+          <tr><td class="mono">ticket_per_diner</td><td>Currency</td><td>Proposal sent</td><td>Cierre</td><td><span class="pill-later">Closed Won</span></td></tr>
+          <tr><td class="mono">confirmed_diners</td><td>Number</td><td>Verbal confirmed</td><td>Cierre</td><td><span class="pill-later">Closed Won</span></td></tr>
+          <tr><td class="mono">host_assigned</td><td>Lookup Host</td><td>Verbal confirmed</td><td>Cierre</td><td><span class="pill-later">Closed Won</span></td></tr>
+          <tr><td class="mono">payment_received_at</td><td>Datetime</td><td>Closed Won</td><td>Cierre</td><td>Hito final</td></tr>
+          <tr><td class="mono">lost_reason</td><td>Dropdown</td><td>Closed Lost / Disq.</td><td>Cierre</td><td>Obligatorio si Lost</td></tr>
+          <tr><td class="mono">next_renewal_date</td><td>Date</td><td>Event delivered</td><td>Growth</td><td>—</td></tr>
+          <tr><td class="mono">lemlist_campaign_id</td><td>Text</td><td>Captación</td><td>Outbound</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <h4>Reglas de calidad de datos</h4>
+      <p>HubSpot bloquea el avance del Deal si los campos obligatorios de la fase no están completos.
+      <strong>5 campos para mover a Qualified (SQL).</strong>
+      <strong>3 campos más (meeting) para mover a Meeting Scheduled</strong> (entrada en Acquisition).
+      <strong>12 campos para mover de Preparing proposal a Proposal sent.</strong>
+      Sin estas reglas, los reports valen nada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY · Lifecycle stage + Lead status -->
+<section id="glossary" class="bg-alt">
+  <div class="container">
+    <div class="eyebrow">Glosario</div>
+    <h2>Etapa del ciclo de vida y Estado del lead</h2>
+    <p class="lead">
+      Dos propiedades estándar de HubSpot a nivel de Contact que conviven con nuestros pipelines y
+      stages. La Etapa del Ciclo de Vida marca dónde está el contacto en el funnel global. El
+      Estado del Lead refina la situación operativa dentro de las etapas comerciales.
+    </p>
+
+    <h3 style="margin-top:0">Etapa del Ciclo de Vida · <code>lifecyclestage</code></h3>
+    <p style="color:var(--text-secondary)">
+      Propiedad nativa de HubSpot a nivel de Contact y Company. Se mueve automáticamente con los
+      pipelines, no manualmente. Sigue el funnel clásico de marketing a cliente. Estos son los
+      valores que un contacto de ECB puede tomar:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Valor</th><th>Significado</th><th>Cuándo aplica</th><th>Owner por defecto</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lead</strong></td>
+            <td>Mostró interés inicial</td>
+            <td>Cualquier contacto que entra al CRM por web, walk-in, llamada, referral o Lemlist sin cualificar.</td>
+            <td>Sofia</td>
+          </tr>
+          <tr>
+            <td><strong>Marketing Qualified Lead (MQL)</strong></td>
+            <td>Engagement de marketing relevante</td>
+            <td>No lo usamos activamente en el MVP, pero queda reservado para el futuro (ej: descarga de catálogo, asiste a evento abierto).</td>
+            <td>Marketing → Sofia</td>
+          </tr>
+          <tr>
+            <td><strong>Sales Qualified Lead (SQL)</strong></td>
+            <td>BANT cumplido + DM identificado</td>
+            <td>Cuando el Deal alcanza stage Qualified en pipeline Qualification.</td>
+            <td>Sofia</td>
+          </tr>
+          <tr>
+            <td><strong>Opportunity</strong></td>
+            <td>Encuentro agendado en calendario</td>
+            <td>Cuando el Deal entra en pipeline Acquisition (stage Meeting Scheduled o posteriores).</td>
+            <td>Sofia</td>
+          </tr>
+          <tr>
+            <td><strong>Customer</strong></td>
+            <td>Cliente con al menos un evento cerrado</td>
+            <td>Automático cuando un Deal pasa a Closed Won en Acquisition.</td>
+            <td>Sofia (account mgmt)</td>
+          </tr>
+          <tr>
+            <td><strong>Other</strong></td>
+            <td>Casos excepcionales</td>
+            <td>Partners, proveedores, contactos internos. No procesa pipelines comerciales.</td>
+            <td>Bosco</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Estado del Lead · <code>hs_lead_status</code></h3>
+    <p style="color:var(--text-secondary)">
+      Propiedad nativa de HubSpot que refina el momento operativo dentro de las etapas comerciales.
+      Mientras Lifecycle Stage indica "en qué parte del funnel estás", Lead Status indica "qué está
+      pasando ahora mismo con este lead". Solo aplica mientras Lifecycle Stage = Lead, MQL u
+      Opportunity.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Valor</th><th>Significado</th><th>Acción esperada</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>New</strong></td>
+            <td>Recién creado, sin tocar</td>
+            <td>Sofia tiene que hacer primer touch &lt;24h (&lt;4h si B2B).</td>
+          </tr>
+          <tr>
+            <td><strong>Attempted to contact</strong></td>
+            <td>Sofia intentó contactar pero no hubo respuesta</td>
+            <td>Reintentar por canal alternativo. Máximo 3 intentos antes de marcar Unqualified.</td>
+          </tr>
+          <tr>
+            <td><strong>Connected</strong></td>
+            <td>Conversación activa con el lead</td>
+            <td>Avanzar a Discovery, rellenar campos BANT.</td>
+          </tr>
+          <tr>
+            <td><strong>In Progress</strong></td>
+            <td>Discovery en marcha</td>
+            <td>Sofia completa los 5 campos requeridos para SQL.</td>
+          </tr>
+          <tr>
+            <td><strong>Open Deal</strong></td>
+            <td>SQL con Deal activo en Acquisition</td>
+            <td>Sofia trabaja la propuesta y el cierre.</td>
+          </tr>
+          <tr>
+            <td><strong>Bad Timing</strong></td>
+            <td>Interés real pero ahora no es el momento</td>
+            <td>Mover a Nurture. Recordatorio para retomar en 3-6 meses.</td>
+          </tr>
+          <tr>
+            <td><strong>Unqualified</strong></td>
+            <td>No cumple criterios mínimos o no responde</td>
+            <td>Cierre del Deal en Disqualified. Si recuperable, pasa a Nurture.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Cómo se sincronizan</h3>
+    <p style="color:var(--text-secondary)">
+      Lifecycle Stage se mueve automáticamente vía workflows según el avance del Deal en los
+      pipelines. Lead Status se actualiza manualmente por Sofia desde la ficha del Contact, salvo
+      el paso de New a Attempted to contact que dispara workflow si pasan 24h sin actividad.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Evento operativo</th><th>Lifecycle Stage resultante</th><th>Lead Status resultante</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Contact creado vía form / Lemlist / walk-in</td><td>Lead</td><td>New</td></tr>
+          <tr><td>Sofia hace primer touch</td><td>Lead</td><td>Connected o Attempted to contact</td></tr>
+          <tr><td>Deal entra en Discovery</td><td>Lead</td><td>In Progress</td></tr>
+          <tr><td>Deal pasa a Qualified (SQL)</td><td>Sales Qualified Lead</td><td>In Progress</td></tr>
+          <tr><td>Deal entra en Acquisition (Meeting Scheduled)</td><td>Opportunity</td><td>Open Deal</td></tr>
+          <tr><td>Deal cerrado en Closed Won</td><td>Customer</td><td>(N/A · ya es cliente)</td></tr>
+          <tr><td>Deal cerrado en Closed Lost (recuperable)</td><td>Lead</td><td>Bad Timing</td></tr>
+          <tr><td>Deal cerrado en Closed Lost o Disqualified (no recuperable)</td><td>Lead</td><td>Unqualified</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- REPORTING SAMPLE -->
+<section id="reporting">
+  <div class="container">
+    <div class="eyebrow">Sample · Reporting de Dirección Comercial</div>
+    <h2>Cómo va a verse el reporting</h2>
+    <p class="lead">
+      Sample del reporting que podemos construir sobre HubSpot. La idea es que Bosco abra el
+      dashboard el lunes por la mañana y en menos de un minuto sepa cómo está la operación: pipeline
+      vivo, salud del funnel, performance de la semana y alertas. Por debajo, vistas más detalladas
+      para análisis profundo cuando hace falta.
+    </p>
+
+    <h3 style="margin-top:0">Sample · Vista ejecutiva semanal</h3>
+    <p style="color:var(--text-secondary)">
+      Dashboard principal para Bosco. Datos de ejemplo, no reales. El branding del dashboard sigue
+      la estética dark de HubSpot.
+    </p>
+
+    <div class="dash-wrap">
+      <div class="dash-header">
+        <div>
+          <h4 class="dash-title">Comercial ECB · Resumen semanal</h4>
+          <div class="dash-meta">Semana 19 · 11-17 mayo 2026 · vs semana anterior</div>
+        </div>
+        <div class="dash-meta">Owner: Bosco · Sofia · Jaume</div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Facturación cerrada</div>
+          <div class="kpi-value accent">14.250 €</div>
+          <div class="kpi-delta up">+22% vs semana anterior</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pipeline ponderado</div>
+          <div class="kpi-value">38.900 €</div>
+          <div class="kpi-delta up">+4 deals nuevos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Leads nuevos</div>
+          <div class="kpi-value">12</div>
+          <div class="kpi-delta flat">9 web · 2 referral · 1 walk-in</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">SLA inbound &lt;24h</div>
+          <div class="kpi-value">92%</div>
+          <div class="kpi-delta up">+5pp vs target</div>
+        </div>
+      </div>
+
+      <div class="dash-row">
+        <div class="dash-panel">
+          <h5>Funnel de conversión · últimos 30 días</h5>
+          <div class="funnel">
+            <div class="funnel-row">
+              <div class="funnel-label">Leads</div>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%"></div></div>
+              <div class="funnel-value">52</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-label">Contacted</div>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:87%"></div></div>
+              <div class="funnel-value">45</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-label">Discovery</div>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:62%"></div></div>
+              <div class="funnel-value">32</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-label">Qualified (SQL)</div>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:42%"></div></div>
+              <div class="funnel-value">22</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-label">Meeting Scheduled</div>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:35%"></div></div>
+              <div class="funnel-value">18</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-label">Proposal sent</div>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:23%"></div></div>
+              <div class="funnel-value">12</div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-label">Closed Won</div>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:13%"></div></div>
+              <div class="funnel-value">7</div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-panel">
+          <h5>Facturación semanal · últimas 8 semanas</h5>
+          <div class="mini-bars">
+            <div class="mini-bar flat" style="height:30%"></div>
+            <div class="mini-bar flat" style="height:42%"></div>
+            <div class="mini-bar flat" style="height:38%"></div>
+            <div class="mini-bar" style="height:55%"></div>
+            <div class="mini-bar" style="height:48%"></div>
+            <div class="mini-bar" style="height:65%"></div>
+            <div class="mini-bar" style="height:72%"></div>
+            <div class="mini-bar" style="height:88%"></div>
+          </div>
+          <div class="mini-labels">
+            <span>S12</span><span>S13</span><span>S14</span><span>S15</span><span>S16</span><span>S17</span><span>S18</span><span>S19</span>
+          </div>
+          <p style="color:#999;font-size:.75rem;margin-top:.75rem;margin-bottom:0">Inflexión visible desde S15 (arranque ROaaS).</p>
+        </div>
+      </div>
+
+      <div class="dash-row" style="grid-template-columns:1fr">
+        <div class="dash-panel">
+          <h5>Top 5 deals en Acquisition · esta semana</h5>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Deal</th><th>Espacio</th><th>Fecha evento</th><th>Stage</th><th>Comensales</th><th>Valor</th><th>Owner</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Acme Corp · Cena Q2</td>
+                <td>Manoleja</td>
+                <td>4 jun 2026</td>
+                <td><span class="stage-pill hot">Verbal confirmed</span></td>
+                <td class="num">42</td>
+                <td class="num">5.250 €</td>
+                <td>Sofia</td>
+              </tr>
+              <tr>
+                <td>Boda Pérez-Ruiz</td>
+                <td>Porcos</td>
+                <td>22 jun 2026</td>
+                <td><span class="stage-pill warm">Negotiation</span></td>
+                <td class="num">85</td>
+                <td class="num">12.400 €</td>
+                <td>Sofia</td>
+              </tr>
+              <tr>
+                <td>Team Build · Logiq</td>
+                <td>Margaritos</td>
+                <td>17 jun 2026</td>
+                <td><span class="stage-pill warm">Proposal sent</span></td>
+                <td class="num">28</td>
+                <td class="num">3.150 €</td>
+                <td>Sofia</td>
+              </tr>
+              <tr>
+                <td>Cumple Marta L.</td>
+                <td>Porcos</td>
+                <td>30 may 2026</td>
+                <td><span class="stage-pill hot">Pending payment</span></td>
+                <td class="num">22</td>
+                <td class="num">1.980 €</td>
+                <td>Sofia</td>
+              </tr>
+              <tr>
+                <td>Networking · Vela Lab</td>
+                <td>Manoleja</td>
+                <td>11 jul 2026</td>
+                <td><span class="stage-pill cold">Preparing proposal</span></td>
+                <td class="num">55</td>
+                <td class="num">6.875 €</td>
+                <td>Sofia</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="dash-row">
+        <div class="dash-panel">
+          <h5>Ocupación por espacio · mes actual</h5>
+          <table class="dash-table">
+            <thead><tr><th>Espacio</th><th>Eventos</th><th>Comensales</th><th>ACV/comensal</th><th>Ocupación media</th></tr></thead>
+            <tbody>
+              <tr><td>Porcos</td><td class="num">6</td><td class="num">240</td><td class="num">98 €</td><td class="num">82%</td></tr>
+              <tr><td>Margaritos</td><td class="num">4</td><td class="num">128</td><td class="num">115 €</td><td class="num">71%</td></tr>
+              <tr><td>Manoleja</td><td class="num">3</td><td class="num">110</td><td class="num">128 €</td><td class="num">68%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="dash-panel">
+          <h5>Alertas activas</h5>
+          <table class="dash-table">
+            <thead><tr><th>Deal</th><th>Alerta</th></tr></thead>
+            <tbody>
+              <tr><td>Boda Pérez-Ruiz</td><td><span class="stage-pill cold">Descuento &gt; umbral · pdte Bosco</span></td></tr>
+              <tr><td>Cena Asoc. Vinos</td><td><span class="stage-pill cold">SLA breach · 36h sin contactar</span></td></tr>
+              <tr><td>Cena Acme Corp</td><td><span class="stage-pill warm">Pago &gt; 5d sin justificante</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3>Catálogo de reports disponibles</h3>
+    <p style="color:var(--text-secondary)">
+      Estos son los reports que podemos construir desde el dato de HubSpot, agrupados por audiencia
+      y propósito. Bosco define cuáles activamos primero; el resto los iteramos según necesidad.
+    </p>
+
+    <h4 style="margin-top:2rem">Para Bosco · Dirección comercial</h4>
+    <div class="report-catalog">
+      <div class="report-card">
+        <span class="audience">Diario</span>
+        <h4>Top 5 alertas operativas</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">Deals con SLA breach, pagos pendientes &gt;5 días, descuentos esperando aprobación, leads sin contactar.</p>
+      </div>
+      <div class="report-card">
+        <span class="audience">Semanal</span>
+        <h4>Resumen ejecutivo</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">Facturación cerrada, pipeline ponderado, nuevos leads, SLA. Comparativa semana anterior y vs target.</p>
+      </div>
+      <div class="report-card">
+        <span class="audience">Mensual</span>
+        <h4>Performance por espacio</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">Ocupación, ACV/comensal, eventos cerrados, revenue por espacio (Porcos, Margaritos, Manoleja).</p>
+      </div>
+      <div class="report-card">
+        <span class="audience">Mensual</span>
+        <h4>Win/Loss analysis</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">Razones de pérdida agrupadas. Win rate por source, por espacio, por B2B/B2C, por tamaño del deal.</p>
+      </div>
+      <div class="report-card">
+        <span class="audience">Trimestral</span>
+        <h4>Forecast vs delivered</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">Pipeline ponderado al inicio del trimestre vs cerrado al final. Calidad del forecast como métrica de salud comercial.</p>
+      </div>
+      <div class="report-card">
+        <span class="audience">Trimestral</span>
+        <h4>Cohort de clientes</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">Comportamiento de clientes por mes de adquisición. Retention, repeat rate, LTV proyectado.</p>
+      </div>
+    </div>
+
+    <h4 style="margin-top:2rem">Para Sofia · Comercial end-to-end</h4>
+    <div class="report-catalog">
+      <div class="report-card">
+        <span class="audience">Diario</span>
+        <h4>Mi backlog</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">Tareas abiertas, leads sin contactar ordenados por SLA, deals que requieren acción hoy.</p>
+      </div>
+      <div class="report-card">
+        <span class="audience">Diario</span>
+        <h4>Pipeline activo</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">Deals en Qualification + Acquisition + Growth ordenados por valor y fecha. Drag &amp; drop entre stages.</p>
+      </div>
+      <div class="report-card">
+        <span class="audience">Semanal</span>
+        <h4>Secuencia post-evento</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">Tareas de feedback pendientes (T+1, T+3, T+14, T+30). Eventos terminados sin NPS capturado.</p>
+      </div>
+    </div>
+
+    <h4 style="margin-top:2rem">Para Jaume · TopSpin oversight</h4>
+    <div class="report-catalog">
+      <div class="report-card">
+        <span class="audience">Semanal</span>
+        <h4>Health de la operación</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">SLA compliance, deals estancados &gt;14 días, workflows con errores, datos incompletos en Deals.</p>
+      </div>
+      <div class="report-card">
+        <span class="audience">Mensual</span>
+        <h4>Calidad de los datos</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">% Deals con todos los campos completos, lost_reason rellenado, lifecycle stage sincronizado.</p>
+      </div>
+      <div class="report-card">
+        <span class="audience">Mensual</span>
+        <h4>ROaaS impact</h4>
+        <p style="color:var(--text-secondary);font-size:.85rem;margin:0">Δ facturación vs baseline pre-TopSpin. Conversion rate y SLA antes y después del set up.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>Cómo lo entregamos</h4>
+      <p>Tres formatos: <strong>dashboard live</strong> en HubSpot con auto-refresh (Bosco y Sofia
+      con acceso permanente), <strong>resumen escrito semanal</strong> publicado en
+      <code>#comercial-ecb</code> cada lunes a las 9:00 con los números clave, y <strong>review
+      mensual con Jaume</strong> para profundizar en lo que pide explicación.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <h4 style="color:white;font-family:var(--font-h);font-size:1.5rem;margin-bottom:.25rem">TopSpin Co</h4>
+        <p>Revenue Operations Consulting Group</p>
+      </div>
+      <div style="text-align:right">
+        <p><a href="https://topspinco.com">topspinco.com</a></p>
+        <p style="color:#666;font-size:.75rem">Documento interno · ECB · Ref TS-OPS-ECB-001</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Operativa de ventas v1.1 · 12 mayo 2026 · Owner: Jaume Calopa · Comercial end-to-end: Sofia Amor
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Active section in nav
+  const sections = document.querySelectorAll('section[id], div[id].section-divider');
+  const pills = document.querySelectorAll('.nav-pill');
+  const map = {
+    overview: 'overview',
+    theory: 'theory',
+    tech: 'tech',
+    sources: 'tech',
+    routing: 'tech',
+    qualification: 'tech',
+    opportunity: 'tech',
+    closing: 'tech',
+    account: 'tech',
+    fields: 'fields',
+    glossary: 'glossary',
+    reporting: 'reporting',
+  };
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        const target = map[id] || id;
+        pills.forEach(p => {
+          const href = p.getAttribute('href').slice(1);
+          p.classList.toggle('active', href === target);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>
